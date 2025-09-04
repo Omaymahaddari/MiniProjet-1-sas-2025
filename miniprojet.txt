@@ -1,0 +1,87 @@
+// Online C compiler to run C program online
+#include <stdio.h>
+
+float calculeMoyene(float tableau[], int n) {
+    int somme = 0;
+    for (int i = 0; i < n; i++) {
+        somme += tableau[i];
+    }
+    return (float)somme / n;
+}
+
+   int calculeMax(float tableau[], int n) {
+    int max = 0;
+    for (int i = 0; i < n; i++) {
+        if (tableau[i] > max) {
+            max = tableau[i];
+        }
+    }
+    return max;
+    }
+    
+    int calculeMin(float tableau[], int n){
+        int min = tableau[0];
+    for (int i=1; i<n; i++){
+        if(tableau[i] < min){
+            min = tableau[i];
+        }
+    }
+    return min;
+    }
+    
+    int calculereussi(float tableau[], int n){
+       int reussi=0;
+    for (int i=0; i<n; i++){
+        if(tableau[i]>=10){
+            reussi=reussi+1;
+        }
+    }
+    return reussi;
+    }
+  
+
+int main() {
+    
+    int n;
+    
+    printf("donne nombre détudiants: ");
+    scanf("%d", &n);
+    float tableau[n];
+    
+    
+    
+    if(n>=1 && n<=30){
+    for (int i=0; i<n; i++){
+    printf("donne étudiant %d: ",i+1);
+      scanf("%f",&tableau[i]);
+    }
+    
+    
+    float moyene = calculeMoyene(tableau, n);
+    printf("La moyenne est : %.2f\n", moyene);
+    
+    int max = calculeMax(tableau, n);
+    printf("La note la plus élevée est : %d\n", max);
+    
+    int min = calculeMin(tableau, n);
+    printf("La note la plus faible est : %d\n", min);
+    
+    int reussi = calculereussi(tableau, n);
+    printf("le nombre de réussites est : %d\n", reussi);
+    
+        
+    }else{
+        
+        printf("donne nombre ontre 1 et 30");
+        
+        }
+    
+    
+    
+    
+    
+    
+   
+    
+    return 0;
+}
